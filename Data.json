@@ -1,0 +1,79 @@
+[
+  {
+    "Category": "Technology",
+    "Sub_Category": "Accessories",
+    "Product_Name": "Plantronics CS510 - Over-the-Head monaural Wireless Headset System",
+    "Sales": "2309.65",
+    "Quantity": "7",
+    "Discount": "0",
+    "Profit": "762.1845",
+    "Shipping_Cost": "933.57",
+    "Order_Priority": "Critical"
+  },
+  {
+    "Category": "Furniture",
+    "Sub_Category": "Chairs",
+    "Product_Name": "Novimex Executive Leather Armchair, Black",
+    "Sales": "3709.395",
+    "Quantity": "9",
+    "Discount": "0.1",
+    "Profit": "-288.765",
+    "Shipping_Cost": "923.63",
+    "Order_Priority": "Critical"
+  },
+  {
+    "Category": "Technology",
+    "Sub_Category": "Phones",
+    "Product_Name": "Nokia Smart Phone, with Caller ID",
+    "Sales": "5175.171",
+    "Quantity": "9",
+    "Discount": "0.1",
+    "Profit": "919.971",
+    "Shipping_Cost": "915.49",
+    "Order_Priority": "Medium"
+  },
+  {
+    "Category": "Technology",
+    "Sub_Category": "Phones",
+    "Product_Name": "Motorola Smart Phone, Cordless",
+    "Sales": "2892.51",
+    "Quantity": "5",
+    "Discount": "0.1",
+    "Profit": "-96.54",
+    "Shipping_Cost": "910.16",
+    "Order_Priority": "Medium"
+  },
+  {
+    "Category": "Technology",
+    "Sub_Category": "Copiers",
+    "Product_Name": "Sharp Wireless Fax, High-Speed",
+    "Sales": "2832.96",
+    "Quantity": "8",
+    "Discount": "0",
+    "Profit": "311.52",
+    "Shipping_Cost": "903.04",
+    "Order_Priority": "Critical"
+  },
+  {
+    "Category": "Technology",
+    "Sub_Category": "Phones",
+    "Product_Name": "Samsung Smart Phone, with Caller ID",
+    "Sales": "2862.675",
+    "Quantity": "5",
+    "Discount": "0.1",
+    "Profit": "763.275",
+    "Shipping_Cost": "897.35",
+    "Order_Priority": "Critical"
+  },
+  {
+    "Category": "Furniture",
+    "Sub_Category": "Chairs",
+    "Product_Name": "Novimex Executive Leather Armchair, Adjustable",
+    "Sales": "1822.08",
+    "Quantity": "4",
+    "Discount": "0",
+    "Profit": "564.84",
+    "Shipping_Cost": "894.77",
+    "Order_Priority": "Critical"
+  }
+]
