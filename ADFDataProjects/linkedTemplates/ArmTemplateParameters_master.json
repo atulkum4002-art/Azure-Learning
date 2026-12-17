@@ -1,0 +1,45 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "ADFDataProjects"
+		},
+		"AzureSqlDatabase_password": {
+			"value": ""
+		},
+		"DataLakeStorage_accountKey": {
+			"value": ""
+		},
+		"LocalSystemFiles_password": {
+			"value": ""
+		},
+		"AzureSqlDatabase_properties_typeProperties_server": {
+			"value": "mydatabaseservers.database.windows.net"
+		},
+		"AzureSqlDatabase_properties_typeProperties_database": {
+			"value": "Mysqldatabase"
+		},
+		"AzureSqlDatabase_properties_typeProperties_userName": {
+			"value": "Atul"
+		},
+		"DataLakeStorage_properties_typeProperties_url": {
+			"value": "https://myresourcecontainer98.dfs.core.windows.net/"
+		},
+		"HttpServer_properties_typeProperties_url": {
+			"value": "https://raw.githubusercontent.com"
+		},
+		"LocalSystemFiles_properties_typeProperties_host": {
+			"value": "\\\\AK\\adfshare"
+		},
+		"LocalSystemFiles_properties_typeProperties_userId": {
+			"value": "AK\\adfuser"
+		},
+		"containerUri": {
+			"value": ""
+		},
+		"containerSasToken": {
+			"value": ""
+		}
+	}
+}
