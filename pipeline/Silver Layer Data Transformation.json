@@ -3,7 +3,7 @@
 	"properties": {
 		"activities": [
 			{
-				"name": "Silver Layer",
+				"name": "Silver Layer Data transformation",
 				"type": "ExecuteDataFlow",
 				"dependsOn": [],
 				"policy": {
