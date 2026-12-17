@@ -1,0 +1,39 @@
+{
+	"name": "File9Sellers",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "DataLakeStorage",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Parquet",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": "sellers_dataset.parquet",
+				"folderPath": "Datasets",
+				"fileSystem": "bronze"
+			},
+			"compressionCodec": "snappy"
+		},
+		"schema": [
+			{
+				"name": "seller_id",
+				"type": "UTF8"
+			},
+			{
+				"name": "seller_zip_code_prefix",
+				"type": "UTF8"
+			},
+			{
+				"name": "seller_city",
+				"type": "UTF8"
+			},
+			{
+				"name": "seller_state",
+				"type": "UTF8"
+			}
+		]
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

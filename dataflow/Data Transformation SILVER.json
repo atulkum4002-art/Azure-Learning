@@ -1,0 +1,564 @@
+{
+	"name": "Data Transformation SILVER",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "File1",
+						"type": "DatasetReference"
+					},
+					"name": "CustomerDataset"
+				},
+				{
+					"dataset": {
+						"referenceName": "File2geolocation",
+						"type": "DatasetReference"
+					},
+					"name": "geolocationDataset"
+				},
+				{
+					"dataset": {
+						"referenceName": "File3Orders",
+						"type": "DatasetReference"
+					},
+					"name": "OrderItems"
+				},
+				{
+					"dataset": {
+						"referenceName": "File4OrderPayment",
+						"type": "DatasetReference"
+					},
+					"name": "OrderPayment"
+				},
+				{
+					"dataset": {
+						"referenceName": "File5OrderReviews",
+						"type": "DatasetReference"
+					},
+					"name": "OrderReviews"
+				},
+				{
+					"dataset": {
+						"referenceName": "File6Orders",
+						"type": "DatasetReference"
+					},
+					"name": "OrdersDataset"
+				},
+				{
+					"dataset": {
+						"referenceName": "File7",
+						"type": "DatasetReference"
+					},
+					"name": "ProductCatagoryName"
+				},
+				{
+					"dataset": {
+						"referenceName": "File8Products",
+						"type": "DatasetReference"
+					},
+					"name": "ProductsDataset"
+				},
+				{
+					"dataset": {
+						"referenceName": "File9Sellers",
+						"type": "DatasetReference"
+					},
+					"name": "Sellers"
+				}
+			],
+			"sinks": [
+				{
+					"linkedService": {
+						"referenceName": "DataLakeStorage",
+						"type": "LinkedServiceReference"
+					},
+					"name": "sinkgeolocation"
+				},
+				{
+					"linkedService": {
+						"referenceName": "DataLakeStorage",
+						"type": "LinkedServiceReference"
+					},
+					"name": "sinkProductdataset"
+				},
+				{
+					"linkedService": {
+						"referenceName": "DataLakeStorage",
+						"type": "LinkedServiceReference"
+					},
+					"name": "sinkOrders"
+				},
+				{
+					"linkedService": {
+						"referenceName": "DataLakeStorage",
+						"type": "LinkedServiceReference"
+					},
+					"name": "sinkorderspayment"
+				},
+				{
+					"linkedService": {
+						"referenceName": "DataLakeStorage",
+						"type": "LinkedServiceReference"
+					},
+					"name": "sinkcustomersCleaned"
+				},
+				{
+					"linkedService": {
+						"referenceName": "DataLakeStorage",
+						"type": "LinkedServiceReference"
+					},
+					"name": "sinkOrderItems"
+				},
+				{
+					"linkedService": {
+						"referenceName": "DataLakeStorage",
+						"type": "LinkedServiceReference"
+					},
+					"name": "sinkSellers"
+				},
+				{
+					"linkedService": {
+						"referenceName": "DataLakeStorage",
+						"type": "LinkedServiceReference"
+					},
+					"name": "sinkorderreviewsagg"
+				}
+			],
+			"transformations": [
+				{
+					"name": "castinggeolatandlong"
+				},
+				{
+					"name": "aggregategeolocationzipcodeprefix"
+				},
+				{
+					"name": "alterRowgeolocation"
+				},
+				{
+					"name": "lookupproducts"
+				},
+				{
+					"name": "derivedColumnProductsDataset"
+				},
+				{
+					"name": "selectproductsdataset"
+				},
+				{
+					"name": "alterRowProductsdataset"
+				},
+				{
+					"name": "filterOrders"
+				},
+				{
+					"name": "derivedColumnorders"
+				},
+				{
+					"name": "castorders"
+				},
+				{
+					"name": "selectordersdataset"
+				},
+				{
+					"name": "alterRoworders"
+				},
+				{
+					"name": "castorderpayments"
+				},
+				{
+					"name": "derivedColumnorderpayment"
+				},
+				{
+					"name": "aggregateorders"
+				},
+				{
+					"name": "alterRoworderpayment"
+				},
+				{
+					"name": "derivedColumnCleanCustomers"
+				},
+				{
+					"name": "aggregatededupCustomers"
+				},
+				{
+					"name": "alterRowCustomer"
+				},
+				{
+					"name": "derivedColumnOrdersItems"
+				},
+				{
+					"name": "filterOrderItemsDataset"
+				},
+				{
+					"name": "alterRoworderitems"
+				},
+				{
+					"name": "derivedColumnCleanSellers"
+				},
+				{
+					"name": "alterRowSellers"
+				},
+				{
+					"name": "derivedColumnCleanReviews"
+				},
+				{
+					"name": "aggReviewsByOrder"
+				},
+				{
+					"name": "alterRowOrderReviews"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"          customer_id as string,",
+				"          customer_unique_id as string,",
+				"          customer_zip_code_prefix as string,",
+				"          customer_city as string,",
+				"          customer_state as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false,",
+				"     format: 'parquet') ~> CustomerDataset",
+				"source(output(",
+				"          geolocation_zip_code_prefix as string,",
+				"          geolocation_lat as string,",
+				"          geolocation_lng as string,",
+				"          geolocation_city as string,",
+				"          geolocation_state as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false,",
+				"     format: 'parquet') ~> geolocationDataset",
+				"source(output(",
+				"          order_id as string,",
+				"          order_item_id as string,",
+				"          product_id as string,",
+				"          seller_id as string,",
+				"          shipping_limit_date as string,",
+				"          price as string,",
+				"          freight_value as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false,",
+				"     format: 'parquet') ~> OrderItems",
+				"source(output(",
+				"          order_id as string,",
+				"          payment_sequential as string,",
+				"          payment_type as string,",
+				"          payment_installments as string,",
+				"          payment_value as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false,",
+				"     format: 'parquet') ~> OrderPayment",
+				"source(output(",
+				"          review_id as string,",
+				"          order_id as string,",
+				"          review_score as string,",
+				"          review_comment_title as string,",
+				"          review_comment_message as string,",
+				"          review_creation_date as string,",
+				"          review_answer_timestamp as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false,",
+				"     format: 'parquet') ~> OrderReviews",
+				"source(output(",
+				"          order_id as string,",
+				"          customer_id as string,",
+				"          order_status as string,",
+				"          order_purchase_timestamp as string,",
+				"          order_approved_at as string,",
+				"          order_delivered_carrier_date as string,",
+				"          order_delivered_customer_date as string,",
+				"          order_estimated_delivery_date as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false,",
+				"     format: 'parquet') ~> OrdersDataset",
+				"source(output(",
+				"          product_category_name as string,",
+				"          product_category_name_english as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false,",
+				"     format: 'parquet') ~> ProductCatagoryName",
+				"source(output(",
+				"          product_id as string,",
+				"          product_category_name as string,",
+				"          product_name_lenght as string,",
+				"          product_description_lenght as string,",
+				"          product_photos_qty as string,",
+				"          product_weight_g as string,",
+				"          product_length_cm as string,",
+				"          product_height_cm as string,",
+				"          product_width_cm as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false,",
+				"     format: 'parquet') ~> ProductsDataset",
+				"source(output(",
+				"          seller_id as string,",
+				"          seller_zip_code_prefix as string,",
+				"          seller_city as string,",
+				"          seller_state as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false,",
+				"     format: 'parquet') ~> Sellers",
+				"geolocationDataset cast(output(",
+				"          geolocation_lat as double,",
+				"          geolocation_lng as double",
+				"     ),",
+				"     errors: true) ~> castinggeolatandlong",
+				"castinggeolatandlong aggregate(groupBy(geolocation_zip_code_prefix),",
+				"     avg_lat = avg(geolocation_lat),",
+				"          avg_lng = avg(geolocation_lng),",
+				"          geolocation_city = first(lower(trim(geolocation_city))),",
+				"          geolocation_state = first(upper(trim(geolocation_state)))) ~> aggregategeolocationzipcodeprefix",
+				"aggregategeolocationzipcodeprefix alterRow(upsertIf(1==1)) ~> alterRowgeolocation",
+				"ProductsDataset, ProductCatagoryName lookup(ProductsDataset@product_category_name == ProductCatagoryName@product_category_name,",
+				"     multiple: false,",
+				"     pickup: 'any',",
+				"     broadcast: 'auto')~> lookupproducts",
+				"lookupproducts derive(category_name_english = iifNull(product_category_name_english, 'unknown')) ~> derivedColumnProductsDataset",
+				"derivedColumnProductsDataset select(mapColumn(",
+				"          product_id,",
+				"          product_category_name = ProductsDataset@product_category_name,",
+				"          product_name_lenght,",
+				"          product_description_lenght,",
+				"          product_photos_qty,",
+				"          product_weight_g,",
+				"          product_length_cm,",
+				"          product_height_cm,",
+				"          product_width_cm,",
+				"          product_category_name_english",
+				"     ),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> selectproductsdataset",
+				"selectproductsdataset alterRow(upsertIf(1==1)) ~> alterRowProductsdataset",
+				"OrdersDataset filter(order_status != 'canceled' && order_status != 'unavailable') ~> filterOrders",
+				"selectordersdataset derive(delivery_days = toInteger((delivered_ts - purchase_ts) / 86400000),",
+				"          is_late_delivery = iif(isNull(delivered_ts), false(), delivered_ts > estimated_delivery_ts)) ~> derivedColumnorders",
+				"filterOrders cast(output(",
+				"          order_purchase_timestamp as timestamp 'yyyy-MM-dd HH:mm:ss',",
+				"          order_delivered_customer_date as timestamp 'yyyy-MM-dd HH:mm:ss',",
+				"          order_estimated_delivery_date as timestamp 'yyyy-MM-dd HH:mm:ss'",
+				"     ),",
+				"     errors: true) ~> castorders",
+				"castorders select(mapColumn(",
+				"          order_id,",
+				"          customer_id,",
+				"          order_status,",
+				"          purchase_ts = order_purchase_timestamp,",
+				"          order_approved_at,",
+				"          order_delivered_carrier_date,",
+				"          delivered_ts = order_delivered_customer_date,",
+				"          estimated_delivery_ts = order_estimated_delivery_date",
+				"     ),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> selectordersdataset",
+				"derivedColumnorders alterRow(upsertIf(1==1)) ~> alterRoworders",
+				"OrderPayment cast(output(",
+				"          payment_installments as integer",
+				"     ),",
+				"     errors: true) ~> castorderpayments",
+				"castorderpayments derive(payment_value = toDecimal(payment_value, 10, 2)) ~> derivedColumnorderpayment",
+				"derivedColumnorderpayment aggregate(groupBy(order_id),",
+				"     total_payment_value = sum(payment_value),",
+				"          max_installments = max(payment_installments),",
+				"          payment_methods_count = count(payment_sequential)) ~> aggregateorders",
+				"aggregateorders alterRow(upsertIf(1==1)) ~> alterRoworderpayment",
+				"CustomerDataset derive(customer_city = lower(trim(customer_city)),",
+				"          customer_state = upper(trim(customer_state))) ~> derivedColumnCleanCustomers",
+				"derivedColumnCleanCustomers aggregate(groupBy(customer_unique_id),",
+				"     latest_customer_id = last(customer_id),",
+				"          customer_zip_code_prefix = first(customer_zip_code_prefix),",
+				"          customer_city = first(customer_city),",
+				"          customer_state = first(customer_state)) ~> aggregatededupCustomers",
+				"aggregatededupCustomers alterRow(upsertIf(1==1)) ~> alterRowCustomer",
+				"OrderItems derive(price = toDecimal(price, 10, 2),",
+				"          freight_value = toDecimal(freight_value, 10, 2),",
+				"          total_item_value = toDecimal(price, 10, 2) + toDecimal(freight_value, 10, 2),",
+				"          shipping_limit_ts = toTimestamp(shipping_limit_date, 'yyyy-MM-dd HH:mm:ss')) ~> derivedColumnOrdersItems",
+				"derivedColumnOrdersItems filter(price > 0) ~> filterOrderItemsDataset",
+				"filterOrderItemsDataset alterRow(upsertIf(1==1)) ~> alterRoworderitems",
+				"Sellers derive(seller_city = lower(trim(seller_city)),",
+				"          seller_state = upper(trim(seller_state))) ~> derivedColumnCleanSellers",
+				"derivedColumnCleanSellers alterRow(upsertIf(1==1)) ~> alterRowSellers",
+				"OrderReviews derive(review_score = toInteger(review_score),",
+				"          review_created_ts = toTimestamp(review_creation_date, 'yyyy-MM-dd HH:mm:ss'),",
+				"          has_comment = iif(isNull(review_comment_message) || trim(review_comment_message) == '', 0, 1)) ~> derivedColumnCleanReviews",
+				"derivedColumnCleanReviews aggregate(groupBy(order_id),",
+				"     avg_review_score = round(avg(review_score), 2),",
+				"          total_reviews = count(review_id),",
+				"          has_written_comment = max(has_comment)) ~> aggReviewsByOrder",
+				"aggReviewsByOrder alterRow(upsertIf(1==1)) ~> alterRowOrderReviews",
+				"alterRowgeolocation sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     format: 'delta',",
+				"     compressionType: 'snappy',",
+				"     compressionLevel: 'Fastest',",
+				"     fileSystem: 'silver',",
+				"     folderPath: 'dim_geolocation',",
+				"     mergeSchema: false,",
+				"     autoCompact: false,",
+				"     optimizedWrite: false,",
+				"     vacuum: 0,",
+				"     deletable: false,",
+				"     insertable: false,",
+				"     updateable: false,",
+				"     upsertable: true,",
+				"     keys:['geolocation_zip_code_prefix'],",
+				"     umask: 0022,",
+				"     preCommands: [],",
+				"     postCommands: [],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> sinkgeolocation",
+				"alterRowProductsdataset sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     format: 'delta',",
+				"     fileSystem: 'silver',",
+				"     folderPath: 'dim_products',",
+				"     mergeSchema: false,",
+				"     autoCompact: false,",
+				"     optimizedWrite: false,",
+				"     vacuum: 0,",
+				"     deletable: false,",
+				"     insertable: false,",
+				"     updateable: false,",
+				"     upsertable: true,",
+				"     keys:['product_id'],",
+				"     umask: 0022,",
+				"     preCommands: [],",
+				"     postCommands: [],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> sinkProductdataset",
+				"alterRoworders sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     format: 'delta',",
+				"     fileSystem: 'silver',",
+				"     folderPath: 'fact_orders_cleaned',",
+				"     mergeSchema: false,",
+				"     autoCompact: false,",
+				"     optimizedWrite: false,",
+				"     vacuum: 0,",
+				"     deletable: false,",
+				"     insertable: false,",
+				"     updateable: false,",
+				"     upsertable: true,",
+				"     keys:['order_id'],",
+				"     umask: 0022,",
+				"     preCommands: [],",
+				"     postCommands: [],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> sinkOrders",
+				"alterRoworderpayment sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     format: 'delta',",
+				"     fileSystem: 'silver',",
+				"     folderPath: 'orders_payments_agg',",
+				"     mergeSchema: false,",
+				"     autoCompact: false,",
+				"     optimizedWrite: false,",
+				"     vacuum: 0,",
+				"     deletable: false,",
+				"     insertable: false,",
+				"     updateable: false,",
+				"     upsertable: true,",
+				"     keys:['order_id'],",
+				"     umask: 0022,",
+				"     preCommands: [],",
+				"     postCommands: [],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> sinkorderspayment",
+				"alterRowCustomer sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     format: 'delta',",
+				"     fileSystem: 'silver',",
+				"     folderPath: 'customers_cleaned',",
+				"     mergeSchema: false,",
+				"     autoCompact: false,",
+				"     optimizedWrite: false,",
+				"     vacuum: 0,",
+				"     deletable: false,",
+				"     insertable: false,",
+				"     updateable: false,",
+				"     upsertable: true,",
+				"     keys:['customer_unique_id'],",
+				"     umask: 0022,",
+				"     preCommands: [],",
+				"     postCommands: [],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> sinkcustomersCleaned",
+				"alterRoworderitems sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     format: 'delta',",
+				"     fileSystem: 'silver',",
+				"     folderPath: 'order_items_cleaned',",
+				"     mergeSchema: false,",
+				"     autoCompact: false,",
+				"     optimizedWrite: false,",
+				"     vacuum: 0,",
+				"     deletable: false,",
+				"     insertable: false,",
+				"     updateable: false,",
+				"     upsertable: true,",
+				"     keys:['order_id','order_item_id'],",
+				"     umask: 0022,",
+				"     preCommands: [],",
+				"     postCommands: [],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> sinkOrderItems",
+				"alterRowSellers sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     format: 'delta',",
+				"     fileSystem: 'silver',",
+				"     folderPath: 'sellers_cleaned',",
+				"     mergeSchema: false,",
+				"     autoCompact: false,",
+				"     optimizedWrite: false,",
+				"     vacuum: 0,",
+				"     deletable: false,",
+				"     insertable: false,",
+				"     updateable: false,",
+				"     upsertable: true,",
+				"     keys:['seller_id'],",
+				"     umask: 0022,",
+				"     preCommands: [],",
+				"     postCommands: [],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> sinkSellers",
+				"alterRowOrderReviews sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     format: 'delta',",
+				"     fileSystem: 'silver',",
+				"     folderPath: 'order_reviews_agg',",
+				"     mergeSchema: false,",
+				"     autoCompact: false,",
+				"     optimizedWrite: false,",
+				"     vacuum: 0,",
+				"     deletable: false,",
+				"     insertable: false,",
+				"     updateable: false,",
+				"     upsertable: true,",
+				"     keys:['order_id'],",
+				"     umask: 0022,",
+				"     preCommands: [],",
+				"     postCommands: [],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> sinkorderreviewsagg"
+			]
+		}
+	}
+}

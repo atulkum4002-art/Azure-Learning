@@ -1,0 +1,59 @@
+{
+	"name": "File8Products",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "DataLakeStorage",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Parquet",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": "products_dataset.parquet",
+				"folderPath": "Datasets",
+				"fileSystem": "bronze"
+			},
+			"compressionCodec": "snappy"
+		},
+		"schema": [
+			{
+				"name": "product_id",
+				"type": "UTF8"
+			},
+			{
+				"name": "product_category_name",
+				"type": "UTF8"
+			},
+			{
+				"name": "product_name_lenght",
+				"type": "UTF8"
+			},
+			{
+				"name": "product_description_lenght",
+				"type": "UTF8"
+			},
+			{
+				"name": "product_photos_qty",
+				"type": "UTF8"
+			},
+			{
+				"name": "product_weight_g",
+				"type": "UTF8"
+			},
+			{
+				"name": "product_length_cm",
+				"type": "UTF8"
+			},
+			{
+				"name": "product_height_cm",
+				"type": "UTF8"
+			},
+			{
+				"name": "product_width_cm",
+				"type": "UTF8"
+			}
+		]
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

@@ -1,0 +1,17 @@
+{
+	"name": "LocalSystemFiles",
+	"type": "Microsoft.DataFactory/factories/linkedservices",
+	"properties": {
+		"annotations": [],
+		"type": "FileServer",
+		"typeProperties": {
+			"host": "\\\\AK\\adfshare",
+			"userId": "AK\\adfuser",
+			"encryptedCredential": "eyJDcmVkZW50aWFsSWQiOiIwZTc1OWE3OS1hNjgzLTQ2YzUtYjFjNy0zMWM4ZjExYjc4YTYiLCJWZXJzaW9uIjoiMi4wIiwiQ2xhc3NUeXBlIjoiTWljcm9zb2Z0LkRhdGFQcm94eS5Db3JlLkludGVyU2VydmljZURhdGFDb250cmFjdC5DcmVkZW50aWFsU1UwNkNZMTQifQ=="
+		},
+		"connectVia": {
+			"referenceName": "SelfHostedIR",
+			"type": "IntegrationRuntimeReference"
+		}
+	}
+}

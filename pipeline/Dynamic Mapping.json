@@ -1,0 +1,484 @@
+{
+	"name": "Dynamic Mapping",
+	"properties": {
+		"activities": [
+			{
+				"name": "ForEach",
+				"type": "ForEach",
+				"dependsOn": [],
+				"userProperties": [],
+				"typeProperties": {
+					"items": {
+						"value": "@pipeline().parameters.files",
+						"type": "Expression"
+					},
+					"activities": [
+						{
+							"name": "Copy data",
+							"type": "Copy",
+							"dependsOn": [],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 0,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"source": {
+									"type": "DelimitedTextSource",
+									"storeSettings": {
+										"type": "AzureBlobFSReadSettings",
+										"recursive": true,
+										"enablePartitionDiscovery": false
+									},
+									"formatSettings": {
+										"type": "DelimitedTextReadSettings"
+									}
+								},
+								"sink": {
+									"type": "DelimitedTextSink",
+									"storeSettings": {
+										"type": "AzureBlobFSWriteSettings"
+									},
+									"formatSettings": {
+										"type": "DelimitedTextWriteSettings",
+										"quoteAllText": true,
+										"fileExtension": ".csv"
+									}
+								},
+								"enableStaging": false,
+								"translator": {
+									"value": "@if(\n    equals(item().name, 'ADF dataset.csv'),\n    pipeline().parameters.p_mapping_ADF_dataset,\n    if(\n        equals(item().name, 'Products.csv'),\n        pipeline().parameters.p_mapping_Products,\n        pipeline().parameters.p_mapping_Sales\n    )\n)",
+									"type": "Expression"
+								}
+							},
+							"inputs": [
+								{
+									"referenceName": "DelimitedText",
+									"type": "DatasetReference",
+									"parameters": {
+										"p_file_name": {
+											"value": "@item().name",
+											"type": "Expression"
+										}
+									}
+								}
+							],
+							"outputs": [
+								{
+									"referenceName": "SINKs",
+									"type": "DatasetReference",
+									"parameters": {
+										"p_file_name": {
+											"value": "@item().name",
+											"type": "Expression"
+										}
+									}
+								}
+							]
+						}
+					]
+				}
+			}
+		],
+		"parameters": {
+			"files": {
+				"type": "array",
+				"defaultValue": [
+					{
+						"name": "ADF dataset.csv",
+						"type": "File"
+					},
+					{
+						"name": "Products.csv",
+						"type": "File"
+					},
+					{
+						"name": "Sales.csv",
+						"type": "File"
+					}
+				]
+			},
+			"p_mapping_ADF_dataset": {
+				"type": "object",
+				"defaultValue": {
+					"type": "TabularTranslator",
+					"mappings": [
+						{
+							"source": {
+								"name": "Category",
+								"type": "String",
+								"physicalType": "String"
+							},
+							"sink": {
+								"name": "Category",
+								"type": "String",
+								"physicalType": "String"
+							}
+						},
+						{
+							"source": {
+								"name": "Sub_Category",
+								"type": "String",
+								"physicalType": "String"
+							},
+							"sink": {
+								"name": "Sub_Category",
+								"type": "String",
+								"physicalType": "String"
+							}
+						},
+						{
+							"source": {
+								"name": "Product_Name",
+								"type": "String",
+								"physicalType": "String"
+							},
+							"sink": {
+								"name": "Product_Name",
+								"type": "String",
+								"physicalType": "String"
+							}
+						},
+						{
+							"source": {
+								"name": "Sales",
+								"type": "String",
+								"physicalType": "String"
+							},
+							"sink": {
+								"name": "Sales",
+								"type": "String",
+								"physicalType": "String"
+							}
+						},
+						{
+							"source": {
+								"name": "Quantity",
+								"type": "String",
+								"physicalType": "String"
+							},
+							"sink": {
+								"name": "Quantity",
+								"type": "String",
+								"physicalType": "String"
+							}
+						},
+						{
+							"source": {
+								"name": "Discount",
+								"type": "String",
+								"physicalType": "String"
+							},
+							"sink": {
+								"name": "Discount",
+								"type": "String",
+								"physicalType": "String"
+							}
+						},
+						{
+							"source": {
+								"name": "Profit",
+								"type": "String",
+								"physicalType": "String"
+							},
+							"sink": {
+								"name": "Profit",
+								"type": "String",
+								"physicalType": "String"
+							}
+						},
+						{
+							"source": {
+								"name": "Shipping_Cost",
+								"type": "String",
+								"physicalType": "String"
+							},
+							"sink": {
+								"name": "Shipping_Cost",
+								"type": "String",
+								"physicalType": "String"
+							}
+						},
+						{
+							"source": {
+								"name": "Order_Priority",
+								"type": "String",
+								"physicalType": "String"
+							},
+							"sink": {
+								"name": "Order_Priority",
+								"type": "String",
+								"physicalType": "String"
+							}
+						}
+					],
+					"typeConversion": true,
+					"typeConversionSettings": {
+						"allowDataTruncation": true,
+						"treatBooleanAsNumber": false
+					}
+				}
+			},
+			"p_mapping_Products": {
+				"type": "object",
+				"defaultValue": {
+					"type": "TabularTranslator",
+					"mappings": [
+						{
+							"source": {
+								"name": "ProductKey",
+								"type": "String",
+								"physicalType": "String"
+							},
+							"sink": {
+								"name": "ProductKey",
+								"type": "String",
+								"physicalType": "String"
+							}
+						},
+						{
+							"source": {
+								"name": "ProductSubcategoryKey",
+								"type": "String",
+								"physicalType": "String"
+							},
+							"sink": {
+								"name": "ProductSubcategoryKey",
+								"type": "String",
+								"physicalType": "String"
+							}
+						},
+						{
+							"source": {
+								"name": "ProductSKU",
+								"type": "String",
+								"physicalType": "String"
+							},
+							"sink": {
+								"name": "ProductSKU",
+								"type": "String",
+								"physicalType": "String"
+							}
+						},
+						{
+							"source": {
+								"name": "ProductName",
+								"type": "String",
+								"physicalType": "String"
+							},
+							"sink": {
+								"name": "ProductName",
+								"type": "String",
+								"physicalType": "String"
+							}
+						},
+						{
+							"source": {
+								"name": "ModelName",
+								"type": "String",
+								"physicalType": "String"
+							},
+							"sink": {
+								"name": "ModelName",
+								"type": "String",
+								"physicalType": "String"
+							}
+						},
+						{
+							"source": {
+								"name": "ProductDescription",
+								"type": "String",
+								"physicalType": "String"
+							},
+							"sink": {
+								"name": "ProductDescription",
+								"type": "String",
+								"physicalType": "String"
+							}
+						},
+						{
+							"source": {
+								"name": "ProductColor",
+								"type": "String",
+								"physicalType": "String"
+							},
+							"sink": {
+								"name": "ProductColor",
+								"type": "String",
+								"physicalType": "String"
+							}
+						},
+						{
+							"source": {
+								"name": "ProductSize",
+								"type": "String",
+								"physicalType": "String"
+							},
+							"sink": {
+								"name": "ProductSize",
+								"type": "String",
+								"physicalType": "String"
+							}
+						},
+						{
+							"source": {
+								"name": "ProductStyle",
+								"type": "String",
+								"physicalType": "String"
+							},
+							"sink": {
+								"name": "ProductStyle",
+								"type": "String",
+								"physicalType": "String"
+							}
+						},
+						{
+							"source": {
+								"name": "ProductCost",
+								"type": "String",
+								"physicalType": "String"
+							},
+							"sink": {
+								"name": "ProductCost",
+								"type": "String",
+								"physicalType": "String"
+							}
+						},
+						{
+							"source": {
+								"name": "ProductPrice",
+								"type": "String",
+								"physicalType": "String"
+							},
+							"sink": {
+								"name": "ProductPrice",
+								"type": "String",
+								"physicalType": "String"
+							}
+						}
+					],
+					"typeConversion": true,
+					"typeConversionSettings": {
+						"allowDataTruncation": true,
+						"treatBooleanAsNumber": false
+					}
+				}
+			},
+			"p_mapping_Sales": {
+				"type": "object",
+				"defaultValue": {
+					"type": "TabularTranslator",
+					"mappings": [
+						{
+							"source": {
+								"name": "OrderDate",
+								"type": "String",
+								"physicalType": "String"
+							},
+							"sink": {
+								"name": "OrderDate",
+								"type": "String",
+								"physicalType": "String"
+							}
+						},
+						{
+							"source": {
+								"name": "StockDate",
+								"type": "String",
+								"physicalType": "String"
+							},
+							"sink": {
+								"name": "StockDate",
+								"type": "String",
+								"physicalType": "String"
+							}
+						},
+						{
+							"source": {
+								"name": "OrderNumber",
+								"type": "String",
+								"physicalType": "String"
+							},
+							"sink": {
+								"name": "OrderNumber",
+								"type": "String",
+								"physicalType": "String"
+							}
+						},
+						{
+							"source": {
+								"name": "ProductKey",
+								"type": "String",
+								"physicalType": "String"
+							},
+							"sink": {
+								"name": "ProductKey",
+								"type": "String",
+								"physicalType": "String"
+							}
+						},
+						{
+							"source": {
+								"name": "CustomerKey",
+								"type": "String",
+								"physicalType": "String"
+							},
+							"sink": {
+								"name": "CustomerKey",
+								"type": "String",
+								"physicalType": "String"
+							}
+						},
+						{
+							"source": {
+								"name": "TerritoryKey",
+								"type": "String",
+								"physicalType": "String"
+							},
+							"sink": {
+								"name": "TerritoryKey",
+								"type": "String",
+								"physicalType": "String"
+							}
+						},
+						{
+							"source": {
+								"name": "OrderLineItem",
+								"type": "String",
+								"physicalType": "String"
+							},
+							"sink": {
+								"name": "OrderLineItem",
+								"type": "String",
+								"physicalType": "String"
+							}
+						},
+						{
+							"source": {
+								"name": "OrderQuantity",
+								"type": "String",
+								"physicalType": "String"
+							},
+							"sink": {
+								"name": "OrderQuantity",
+								"type": "String",
+								"physicalType": "String"
+							}
+						}
+					],
+					"typeConversion": true,
+					"typeConversionSettings": {
+						"allowDataTruncation": true,
+						"treatBooleanAsNumber": false
+					}
+				}
+			}
+		},
+		"annotations": [],
+		"lastPublishTime": "2026-12-14T11:42:37Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}

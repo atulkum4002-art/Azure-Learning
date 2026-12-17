@@ -1,0 +1,16 @@
+{
+	"name": "ADFDataProjects",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "centralindia",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "c7ae6df9-1805-4df0-ac0d-9725e37e570f",
+		"tenantId": "2cdf68bf-1459-4d4a-883c-bf113b960f0d"
+	}
+}

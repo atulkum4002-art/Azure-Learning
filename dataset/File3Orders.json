@@ -1,0 +1,51 @@
+{
+	"name": "File3Orders",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "DataLakeStorage",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Parquet",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": "order_items_dataset.parquet",
+				"folderPath": "Datasets",
+				"fileSystem": "bronze"
+			},
+			"compressionCodec": "snappy"
+		},
+		"schema": [
+			{
+				"name": "order_id",
+				"type": "UTF8"
+			},
+			{
+				"name": "order_item_id",
+				"type": "UTF8"
+			},
+			{
+				"name": "product_id",
+				"type": "UTF8"
+			},
+			{
+				"name": "seller_id",
+				"type": "UTF8"
+			},
+			{
+				"name": "shipping_limit_date",
+				"type": "UTF8"
+			},
+			{
+				"name": "price",
+				"type": "UTF8"
+			},
+			{
+				"name": "freight_value",
+				"type": "UTF8"
+			}
+		]
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}
